@@ -1,4 +1,4 @@
-import streamlit as st
+Import streamlit as st
 import pickle
 import pandas as pd
 import requests
@@ -153,36 +153,9 @@ def recommend(movie):
 
 
 
-import pandas as pd
-import streamlit as st
-from sklearn.feature_extraction.text import CountVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
-
-@st.cache_data
-def get_movies_and_similarity():
-    # Fallback / built-in sample dataset if movie_dict.pkl isn't valid
-    sample_movies = [
-        {"movie_id": 19995, "title": "Avatar", "tags": "action adventure fantasy sci-fi alien pandora sam worthington james cameron"},
-        {"movie_id": 285, "title": "Pirates of the Caribbean: At World's End", "tags": "adventure fantasy action pirates johnny depp gore verbinski"},
-        {"movie_id": 206647, "title": "Spectre", "tags": "action adventure crime spy james bond daniel craig sam mendes"},
-        {"movie_id": 49026, "title": "The Dark Knight Rises", "tags": "action crime drama thriller batman dc christian bale christopher nolan"},
-        {"movie_id": 49529, "title": "John Carter", "tags": "action adventure sci-fi mars alien taylor kitsch andrew stanton"},
-        {"movie_id": 559, "title": "Spider-Man 3", "tags": "fantasy action adventure superhero marvel tobey maguire sam raimi"},
-        {"movie_id": 38757, "title": "Tangled", "tags": "animation family disney princess rapunzel mandy moore"},
-        {"movie_id": 99861, "title": "Avengers: Age of Ultron", "tags": "action adventure sci-fi superhero marvel avengers robert downey jr joss whedon"},
-        {"movie_id": 767, "title": "Harry Potter and the Half-Blood Prince", "tags": "adventure fantasy family magic wizard hogwarts daniel radcliffe david yates"},
-        {"movie_id": 209112, "title": "Batman v Superman: Dawn of Justice", "tags": "action adventure fantasy superhero dc batman superman ben affleck zack snyder"},
-        {"movie_id": 157336, "title": "Interstellar", "tags": "adventure drama sci-fi space wormhole matthew mcconaughey christopher nolan"},
-        {"movie_id": 27205, "title": "Inception", "tags": "action thriller sci-fi dream heist leonardo dicaprio christopher nolan"},
-        {"movie_id": 155, "title": "The Dark Knight", "tags": "drama action crime thriller batman joker christian bale heath ledger christopher nolan"},
-    ]
-    df = pd.DataFrame(sample_movies)
-    cv = CountVectorizer(max_features=5000, stop_words='english')
-    vectors = cv.fit_transform(df['tags']).toarray()
-    sim = cosine_similarity(vectors)
-    return df, sim
-
-movies, similarity = get_movies_and_similarity()
+movies_dict = pickle.load(open('movie_dict.pkl', 'rb'))
+movies = pd.DataFrame(movies_dict)
+similarity = pickle.load(open('similarity.pkl', 'rb'))
 
 search = st.subheader('✨ Explore Top Movie Recommendations')
 selected_movie_name = st.selectbox("",movies['title'].values)
@@ -257,5 +230,3 @@ st.link_button(
         '🎬 Vegamovies!',
         'https://vega-r.com/hollywood-movies/'
     )
-
-

@@ -155,7 +155,17 @@ def recommend(movie):
 
 movies_dict = pickle.load(open('movie_dict.pkl', 'rb'))
 movies = pd.DataFrame(movies_dict)
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
+
+@st.cache_data
+def get_similarity(movies_df):
+    text_col = 'tags' if 'tags' in movies_df.columns else 'title'
+    cv = CountVectorizer(max_features=5000, stop_words='english')
+    vectors = cv.fit_transform(movies_df[text_col].astype(str).fillna('')).toarray()
+    return cosine_similarity(vectors)
+
+similarity = get_similarity(movies)
 
 search = st.subheader('✨ Explore Top Movie Recommendations')
 selected_movie_name = st.selectbox("",movies['title'].values)
